@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madrid · A Romantic Long Weekend · 12–16 March 2027</title>
+<style>
+  :root {
+    --ink: #2b2015;
+    --paper: #fbf5e8;
+    --card: #fffdf6;
+    --red: #bf2817;
+    --red-dark: #8a1a0e;
+    --gold: #e0a41e;
+    --gold-soft: #f3d789;
+    --ochre: #a06a10;
+    --muted: #82705a;
+    --line: #eadfc4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Avenir Next", "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  a { color: var(--red); }
+  a:hover { color: var(--red-dark); }
+
+  .hero {
+    position: relative;
+    min-height: 82vh;
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    isolation: isolate;
+    background-image:
+      url("https://commons.wikimedia.org/wiki/Special:FilePath/Skyline_view_of_Madrid,_Spain_at_night_-_50317258357.jpg?width=1600"),
+      linear-gradient(160deg, #f3d789 0%, #e0a41e 30%, #bf2817 65%, #5a130a 100%);
+    background-size: cover;
+    background-position: center;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(43,20,10,0.25) 0%, rgba(43,20,10,0.78) 100%);
+    z-index: -1;
+  }
+  .hero-inner { max-width: 960px; padding: 0 1.5rem 3.5rem; }
+  .hero .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold-soft);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6.5vw, 4.2rem);
+    line-height: 1.02;
+    text-transform: uppercase;
+    font-weight: 800;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.4);
+  }
+  .hero p.sub { margin-top: 1rem; font-size: 1.1rem; max-width: 34em; opacity: 0.95; }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(251,245,232,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    padding: 0.85rem 1rem;
+  }
+  nav a {
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    color: var(--ink);
+    margin: 0 1.1rem;
+  }
+  nav a:hover { color: var(--red); }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  section { margin-bottom: 5rem; scroll-margin-top: 70px; }
+  h2 {
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+  .lede { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.8rem; max-width: 46em; }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+  .stat {
+    flex: 1 1 170px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.2rem 1.1rem;
+    box-shadow: 0 2px 8px rgba(43,32,21,0.05);
+  }
+  .stat .big { font-size: 1.3rem; font-weight: 800; color: var(--red-dark); }
+  .stat .small { color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
+
+  /* --- overview theme photo cards --- */
+  .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .theme {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 340px;
+    color: #fff;
+    isolation: isolate;
+    box-shadow: 0 4px 14px rgba(43,32,21,0.14);
+    display: flex;
+    align-items: flex-end;
+    background-size: cover, cover;
+    background-position: center, center;
+  }
+  .theme::after {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(35,15,5,0.82) 100%);
+  }
+  .theme .label { position: relative; padding: 1.4rem; }
+  .theme .label h3 { text-transform: uppercase; font-size: 1.15rem; letter-spacing: 0.08em; }
+  .theme .label span { font-size: 0.88rem; opacity: 0.92; }
+
+  /* --- day sections --- */
+  .day-head { display: flex; align-items: center; gap: 1.4rem; margin-bottom: 0.6rem; }
+  .daynum {
+    flex: none;
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 1.9rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(224,164,30,0.4);
+  }
+  .daydate {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--red);
+  }
+
+  .mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.8rem 0; }
+  @media (max-width: 720px) { .mosaic { grid-template-columns: 1fr; } }
+  .ph {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 230px;
+    isolation: isolate;
+    box-shadow: 0 4px 14px rgba(43,32,21,0.12);
+    background-size: cover, cover;
+    background-position: center, center;
+  }
+  .ph.big { grid-column: span 2; grid-row: span 2; min-height: 0; }
+  .ph::after {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(35,15,5,0.82) 100%);
+  }
+  .ph figcaption { position: absolute; left: 1.1rem; right: 1.1rem; bottom: 1rem; color: #fff; }
+  .ph figcaption strong { display: block; font-size: 1.02rem; letter-spacing: 0.04em; }
+  .ph figcaption span { font-size: 0.8rem; opacity: 0.9; }
+
+  .plan { display: grid; gap: 0.9rem; }
+  .slot {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem;
+    box-shadow: 0 2px 8px rgba(43,32,21,0.05);
+  }
+  @media (max-width: 620px) { .slot { grid-template-columns: 1fr; } }
+  .chip {
+    display: inline-block;
+    align-self: start;
+    border-radius: 999px;
+    padding: 0.22rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+  .chip.morning { background: #f8e7bd; color: var(--ochre); }
+  .chip.midday { background: #f3dfae; color: #7a5210; }
+  .chip.sunset { background: #f6d7b0; color: #93450c; }
+  .chip.evening { background: #230f08; color: var(--gold-soft); }
+  .slot p { font-size: 0.98rem; }
+  .slot p.note { margin-top: 0.3rem; color: var(--muted); font-size: 0.92rem; }
+
+  /* --- guernica feature --- */
+  .guernica {
+    background: #20130c;
+    color: #f3e7c9;
+    border-radius: 24px;
+    padding: clamp(1.6rem, 5vw, 3.2rem);
+    box-shadow: 0 8px 30px rgba(32,19,12,0.35);
+  }
+  .guernica h2 { color: var(--gold-soft); }
+  .guernica .lede { color: #cbb78e; }
+  .guernica-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.2rem; align-items: center; margin-top: 1.4rem; }
+  @media (max-width: 760px) { .guernica-grid { grid-template-columns: 1fr; } }
+  .guernica ul { margin-left: 1.3rem; }
+  .guernica li { margin-bottom: 0.5rem; }
+  .scale-figure { text-align: center; }
+  .scale-figure svg { max-width: 100%; height: auto; }
+
+  /* --- practicalities --- */
+  .checklist { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem 1.8rem; box-shadow: 0 2px 8px rgba(43,32,21,0.05); }
+  .checklist li { margin: 0.5rem 0 0.5rem 1.4rem; }
+  .option {
+    background: #fdf6e3;
+    border: 2px dashed #d8bd7c;
+    border-radius: 16px;
+    padding: 1.4rem 1.7rem;
+    margin-top: 1.4rem;
+  }
+  .option h3 { font-size: 1.02rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ochre); margin-bottom: 0.4rem; }
+  .option ul { margin-left: 1.3rem; }
+  .option li { margin-bottom: 0.3rem; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    padding: 2.2rem 1rem 3rem;
+    border-top: 1px solid var(--line);
+  }
+  footer p { max-width: 46em; margin: 0.4rem auto; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">City trip · Madrid, España</div>
+    <h1>Five days of art &amp; late nights</h1>
+    <p class="sub">A romantic long weekend for Adam &amp; Marije — 12–16 March 2027. The Prado, <em>Guernica</em>, royal palaces, flamenco and tapas until very late.</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#day1">Fri</a>
+  <a href="#day2">Sat</a>
+  <a href="#day3">Sun</a>
+  <a href="#day4">Mon</a>
+  <a href="#day5">Tue</a>
+  <a href="#guernica">Guernica</a>
+  <a href="#practicalities">Practicalities</a>
+</nav>
+
+<main>
+
+<!-- ═══════════════ OVERVIEW ═══════════════ -->
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="lede">Five days in one of Europe's great culture capitals — the Golden Triangle of museums, Habsburg old-town Madrid, a royal palace, and famously late nights. All museum visits use <strong>paid timed tickets at quiet hours</strong>: right at opening, weekdays where possible. No free-window queues.</p>
+  <div class="stats">
+    <div class="stat"><div class="big">12–16 March 2027</div><div class="small">Friday → Tuesday</div></div>
+    <div class="stat"><div class="big">4 nights</div><div class="small">in the centre of Madrid</div></div>
+    <div class="stat"><div class="big">3 museums</div><div class="small">Prado · Reina Sofía · Thyssen</div></div>
+    <div class="stat"><div class="big">3.5 × 7.8 m</div><div class="small">one very large Picasso</div></div>
+  </div>
+  <div class="themes">
+    <div class="theme" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/MuseoPradoMadrid.JPG?width=900'),linear-gradient(160deg,#a06a10,#5a130a)">
+      <div class="label"><h3>Art</h3><span>Velázquez, Goya, Bosch — then Dalí, Miró, Picasso</span></div>
+    </div>
+    <div class="theme" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/East_facade_of_the_Royal_Palace_of_Madrid,_2016_23.jpg?width=900'),linear-gradient(160deg,#bf2817,#5a130a)">
+      <div class="label"><h3>History</h3><span>Habsburg Madrid, a Royal Palace, a 500-year-old flea market</span></div>
+    </div>
+    <div class="theme" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Gran_V%C3%ADa_(Madrid)_41.jpg?width=900'),linear-gradient(160deg,#230f08,#bf2817)">
+      <div class="label"><h3>Evenings</h3><span>Flamenco, jazz, rooftop bars, dinner at 22:00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DAY 1 ═══════════════ -->
+<section class="day" id="day1">
+  <div class="day-head">
+    <div class="daynum">01</div>
+    <div>
+      <span class="daydate">Friday · 12 March 2027</span>
+      <h2>Arrive &amp; fall for old Madrid</h2>
+    </div>
+  </div>
+  <p class="lede">No plans with a hard start time — the goal today is simply to be in Madrid, walking its oldest streets, and eating late.</p>
+  <div class="mosaic">
+    <figure class="ph big" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_Mayor_de_Madrid,_Madrid.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Plaza Mayor</strong><span>the great Habsburg square, five minutes from everything</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Mercado_de_San_Miguel_(Madrid)_01.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Mercado de San Miguel</strong><span>1916 iron-and-glass market — vermouth and jamón</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Templo_de_Debod_-_01.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Templo de Debod</strong><span>a real Egyptian temple, sunset spot nº1</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Calle_de_la_Cava_Baja,_desde_el_n%C3%BAmero_17.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Cava Baja, La Latina</strong><span>the most tavern-dense street in the city</span></figcaption>
+    </figure>
+  </div>
+  <div class="plan">
+    <div class="slot"><span class="chip morning">Afternoon</span><p><strong>Puerta del Sol → Plaza Mayor → Mercado de San Miguel</strong><p class="note">Check in, then the classic walking loop. At the market, do as locals do: a glass of cava or vermouth with jamón ibérico and olives.</p></p></div>
+    <div class="slot"><span class="chip sunset">Sunset</span><p><strong>Templo de Debod</strong><p class="note">Sunset around 19:15 in mid-March, from a real 2nd-century Egyptian temple in the Parque del Oeste. One of Madrid's most romantic spots.</p></p></div>
+    <div class="slot"><span class="chip evening">Evening</span><p><strong>Dinner in La Latina, ~21:00</strong><p class="note">Casa Lucio or Juana la Loca on Cava Baja, then a nightcap stroll through the floodlit Habsburg old town — Plaza de la Villa and around.</p></p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ DAY 2 ═══════════════ -->
+<section class="day" id="day2">
+  <div class="day-head">
+    <div class="daynum">02</div>
+    <div>
+      <span class="daydate">Saturday · 13 March 2027</span>
+      <h2>The Prado &amp; Retiro</h2>
+    </div>
+  </div>
+  <p class="lede">The big morning of the trip: Spain's greatest paintings, before the crowds — then a park built for couples.</p>
+  <div class="mosaic">
+    <figure class="ph big" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Museo_del_Prado_(Madrid)_04.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Museo del Prado</strong><span>Velázquez, Goya, Bosch — at 10:00 opening</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_de_Cristal,_Retiro,_Madrid.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Palacio de Cristal</strong><span>glass pavilion in the Retiro</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Retiropark.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Estanque Grande</strong><span>rent a rowboat — a must for couples</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Croquetas;_tapa_(Espa%C3%B1a).jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Croquetas</strong><span>the fuel of the evening tapas crawl</span></figcaption>
+    </figure>
+  </div>
+  <div class="plan">
+    <div class="slot"><span class="chip morning">Morning</span><p><strong>Museo del Prado at 10:00 opening</strong><p class="note">Pre-booked timed tickets, €15 pp. Velázquez's <em>Las Meninas</em>, Goya's <em>Black Paintings</em>, Bosch's <em>Garden of Earthly Delights</em> — not the whole museum, and coffee on the Paseo del Prado after.</p></p></div>
+    <div class="slot"><span class="chip midday">Midday</span><p><strong>Parque del Retiro</strong><p class="note">The Palacio de Cristal, then a rowboat on the Estanque Grande. Sunglasses weather, most likely.</p></p></div>
+    <div class="slot"><span class="chip evening">Evening</span><p><strong>Tapas crawl on Cava Baja</strong><p class="note">Three or four tabernas, 20–30 minutes each: vermouth, croquetas, gambas al ajillo, huevos rotos — then a late dinner, ~22:00 is normal.</p></p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ DAY 3 ═══════════════ -->
+<section class="day" id="day3">
+  <div class="day-head">
+    <div class="daynum">03</div>
+    <div>
+      <span class="daydate">Sunday · 14 March 2027</span>
+      <h2>Market, palace, flamenco</h2>
+    </div>
+  </div>
+  <p class="lede">The most Madrid of all days: the city's Sunday rituals by day, its most fiery art form by night.</p>
+  <div class="mosaic">
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Rastro_de_Madrid_(Espa%C3%B1a)_7.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>El Rastro</strong><span>the 500-year-old Sunday flea market</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Catedral_de_la_Almudena,_Madrid_SP.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Almudena Cathedral</strong><span>right next to the palace</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Flamenca_001.jpg?width=1000'),linear-gradient(160deg,#230f08,#bf2817)">
+      <figcaption><strong>Flamenco</strong><span>20:00 show at a classic tablao</span></figcaption>
+    </figure>
+    <figure class="ph big" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Real_de_Madrid_-_03.jpg?width=1000'),linear-gradient(160deg,#bf2817,#5a130a)">
+      <figcaption><strong>Royal Palace</strong><span>3,418 rooms — see the State Rooms and the Stradivarius collection</span></figcaption>
+    </figure>
+  </div>
+  <div class="plan">
+    <div class="slot"><span class="chip morning">Morning</span><p><strong>El Rastro flea market, ~9:00–15:00</strong><p class="note">Antiques, vintage clothes, street life — go early-ish to beat the crush, then lunch at a no-reservation taberna nearby (the queue is part of the fun).</p></p></div>
+    <div class="slot"><span class="chip midday">Afternoon</span><p><strong>Royal Palace + Almudena Cathedral</strong><p class="note">Book online. State Rooms, the Stradivarius collection, Sabatini Gardens views — about 1.5–2 hours.</p></p></div>
+    <div class="slot"><span class="chip evening">Evening</span><p><strong>Flamenco at a classic tablao, 20:00</strong><p class="note">Corral de la Morería (since 1956), Torres Bermejas or Las Carboneras — book 1–2 days ahead, weekend shows fill up.</p></p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ DAY 4 ═══════════════ -->
+<section class="day" id="day4">
+  <div class="day-head">
+    <div class="daynum">04</div>
+    <div>
+      <span class="daydate">Monday · 15 March 2027</span>
+      <h2><em>Guernica</em> day</h2>
+    </div>
+  </div>
+  <p class="lede">Modern art in the quietest hours the city offers, then Madrid's best view and its best jazz.</p>
+  <div class="mosaic">
+    <figure class="ph big" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/MuseoReinaSofiaMadrid.JPG?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Museo Reina Sofía</strong><span>10:00 opening — the quietest <em>Guernica</em> ever gets</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Museo_Thyssen-Bornemisza_(Madrid)_07.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Thyssen-Bornemisza</strong><span>impressionists &amp; expressionists, mid-afternoon</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Azotea_del_Circulo_de_Bellas_Artes,_Madrid.jpg?width=1000'),linear-gradient(160deg,#230f08,#bf2817)">
+      <figcaption><strong>Círculo de Bellas Artes</strong><span>rooftop, the whole skyline at sunset</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Sheila_Blanco_en_el_caf%C3%A9_Central_de_Madrid,_mayo_2023.jpg?width=1000'),linear-gradient(160deg,#230f08,#bf2817)">
+      <figcaption><strong>Café Central</strong><span>live jazz in Barrio de las Letras</span></figcaption>
+    </figure>
+  </div>
+  <div class="plan">
+    <div class="slot"><span class="chip morning">Morning</span><p><strong>Museo Reina Sofía at 10:00 opening</strong><p class="note">Timed tickets, €12 pp. <em>Guernica</em> in Room 205.05 on the 2nd floor (see below), then Dalí and Miró on the same floor. Two hours covers it.</p></p></div>
+    <div class="slot"><span class="chip midday">Afternoon</span><p><strong>Long lunch, then Thyssen-Bornemisza</strong><p class="note">Lunch in Lavapiés or Las Letras, then the Thyssen (€14): impressionists and expressionists, one of Europe's best private collections — a relaxed contrast to the morning.</p></p></div>
+    <div class="slot"><span class="chip evening">Evening</span><p><strong>Rooftop sunset + jazz</strong><p class="note">Sunset drink on the Círculo de Bellas Artes rooftop, then live jazz at Café Central (~€15–20 cover, arrive before the first set) and dinner among the literary streets.</p></p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ DAY 5 ═══════════════ -->
+<section class="day" id="day5">
+  <div class="day-head">
+    <div class="daynum">05</div>
+    <div>
+      <span class="daydate">Tuesday · 16 March 2027</span>
+      <h2>Slow goodbye</h2>
+    </div>
+  </div>
+  <p class="lede">No alarm, one last chocolate-and-churros, and an easy run to the airport.</p>
+  <div class="mosaic">
+    <figure class="ph big" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Inside_the_Chocolater%C3%ADa_San_Gin%C3%A9s_in_Madrid,_Spain.JPG?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Chocolatería San Ginés</strong><span>churros con chocolate since 1894</span></figcaption>
+    </figure>
+    <figure class="ph" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Edificio_Metr%C3%B3polis_(Madrid)_17.jpg?width=1000'),linear-gradient(160deg,#e0a41e,#a06a10 55%,#6e3a0a)">
+      <figcaption><strong>Edificio Metrópolis</strong><span>the corner of Gran Vía, one last stroll</span></figcaption>
+    </figure>
+  </div>
+  <div class="plan">
+    <div class="slot"><span class="chip morning">Morning</span><p><strong>Churros con chocolate at San Ginés</strong><p class="note">If Sunday night didn't happen, it happens now. Then a gentle stroll: Gran Vía, the Metropolis building, Plaza de Colón — or one last turn in Retiro.</p></p></div>
+    <div class="slot"><span class="chip midday">Departure</span><p><strong>To the airport</strong><p class="note">Metro line 8 from Nuevos Ministerios, ~15 min to Barajas T4 — or a ~30 min taxi from the centre.</p></p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ GUERNICA ═══════════════ -->
+<section id="guernica">
+  <div class="guernica">
+    <h2>Guernica</h2>
+    <p class="lede">The one non-negotiable: Picasso's <em>Guernica</em>, in the flesh.</p>
+    <div class="guernica-grid">
+      <div>
+        <ul>
+          <li>It hangs in <strong>Room 205.05, 2nd floor</strong> of the Reina Sofía, in a dedicated space surrounded by Picasso's preliminary studies and Dora Maar's photos of him at work</li>
+          <li>Pre-booked timed ticket for the <strong>10:00 opening on a weekday</strong> — Monday morning is the quietest the room ever gets (the museum's free evening window, 19:00–21:00, is its most crowded hour)</li>
+          <li>Budget <strong>20–30 unhurried minutes</strong> in front of it, then take in Dalí and Miró on the same floor</li>
+          <li>Painted in 1937 in response to the bombing of the Basque town of Gernika — over 80 years in Madrid, first at the Prado's annex, since 1992 at the Reina Sofía</li>
+        </ul>
+      </div>
+      <div class="scale-figure">
+        <svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guernica shown to scale with a person of 1.75 metres">
+          <rect x="20" y="20" width="780" height="350" fill="none" stroke="#e0a41e" stroke-width="3" rx="4"/>
+          <text x="410" y="12" fill="#cbb78e" font-size="15" text-anchor="middle" font-family="inherit">7.8 m</text>
+          <text x="12" y="200" fill="#cbb78e" font-size="15" text-anchor="middle" font-family="inherit" transform="rotate(-90 12 200)">3.5 m</text>
+          <g stroke="#f3e7c9" fill="#f3e7c9">
+            <circle cx="700" cy="240" r="17"/>
+            <rect x="692" y="260" width="16" height="75" rx="8"/>
+            <rect x="674" y="278" width="16" height="8" rx="4" opacity="0.85"/>
+            <rect x="710" y="278" width="16" height="8" rx="4" opacity="0.85"/>
+            <rect x="694" y="335" width="7" height="28" rx="3" opacity="0.85"/>
+            <rect x="705" y="335" width="7" height="28" rx="3" opacity="0.85"/>
+          </g>
+          <text x="700" y="385" fill="#cbb78e" font-size="14" text-anchor="middle" font-family="inherit">you, for scale</text>
+        </svg>
+        <p style="color:#cbb78e;font-size:0.85rem;margin-top:0.6rem;">Much bigger in person than almost everyone expects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PRACTICALITIES ═══════════════ -->
+<section id="practicalities">
+  <h2>Practicalities</h2>
+  <p class="lede">Everything to book before you fly, and what March in Madrid feels like.</p>
+  <div class="checklist">
+    <ul>
+      <li><strong>Tickets</strong> — Prado €15 · Reina Sofía €12 · Thyssen €14, or the <strong>Paseo del Arte pass</strong> (~€33): one visit to each, valid a year, simpler than three timed tickets. Prices checked December 2026 — re-verify before flying</li>
+      <li><strong>Royal Palace</strong> — book online; State Rooms, Stradivarius collection, Sabatini Gardens</li>
+      <li><strong>Flamenco</strong> — reserve the tablao 1–2 days ahead; weekend shows fill up</li>
+      <li><strong>Day 1 dinner</strong> — book one table for the arrival night (Casa Lucio or Juana la Loca)</li>
+      <li><strong>Weather</strong> — 6–18°C in mid-March, mostly sunny with a chance of rain: layers, light jacket, sunglasses for the Retiro</li>
+      <li><strong>Evenings run late</strong> — dinner at 21:00–22:00 is normal; flamenco shows ~20:00 and 22:00</li>
+      <li><strong>Watch item</strong> — in 2026 Madrid ran <strong>LuzMadrid</strong>, a light-art festival from 12–14 March; the 2027 programme lands early next year. If it returns, it's a ready-made romantic evening</li>
+    </ul>
+  </div>
+  <div class="option">
+    <h3>Wildcard · Valencia Fallas day trip (Monday 15)</h3>
+    <ul>
+      <li>15 March is the opening crescendo of <strong>Las Fallas</strong>, Spain's wildest festival (15–19 March every year) — AVE to Valencia in ~1h40</li>
+      <li>Mascletà (daylight gunpowder symphony) at 14:00 in Plaza del Ayuntamiento, giant satirical sculptures, street parties all night</li>
+      <li>⚠️ If you take this option, move the Reina Sofía to Saturday or Sunday — it is <strong>closed Tuesdays</strong>, so Monday is your last clean chance for <em>Guernica</em></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Made for Adam &amp; Marije · Madrid, 12–16 March 2027</p>
+  <p>Photos via Wikimedia Commons · Museum prices and hours checked December 2026 — verify before travelling.</p>
+</footer>
+
+</body>
+</html>
