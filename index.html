@@ -216,12 +216,19 @@
   }
   .guernica h2 { color: var(--gold-soft); }
   .guernica .lede { color: #cbb78e; }
-  .guernica-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.2rem; align-items: center; margin-top: 1.4rem; }
-  @media (max-width: 760px) { .guernica-grid { grid-template-columns: 1fr; } }
+  .guernica-photo {
+    width: 100%;
+    aspect-ratio: 780 / 347;
+    border-radius: 14px;
+    overflow: hidden;
+    background-size: cover, cover;
+    background-position: center, center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    margin-top: 0.4rem;
+  }
+  .guernica .caption { color: #cbb78e; font-size: 0.85rem; margin: 0.7rem 0 1.6rem; }
   .guernica ul { margin-left: 1.3rem; }
   .guernica li { margin-bottom: 0.5rem; }
-  .scale-figure { text-align: center; }
-  .scale-figure svg { max-width: 100%; height: auto; }
 
   /* --- practicalities --- */
   .checklist { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem 1.8rem; box-shadow: 0 2px 8px rgba(43,32,21,0.05); }
@@ -446,33 +453,14 @@
   <div class="guernica">
     <h2>Guernica</h2>
     <p class="lede">The one non-negotiable: Picasso's <em>Guernica</em>, in the flesh.</p>
-    <div class="guernica-grid">
-      <div>
-        <ul>
-          <li>It hangs in <strong>Room 205.05, 2nd floor</strong> of the Reina Sofía, in a dedicated space surrounded by Picasso's preliminary studies and Dora Maar's photos of him at work</li>
-          <li>Pre-booked timed ticket for the <strong>10:00 opening on a weekday</strong> — Monday morning is the quietest the room ever gets (the museum's free evening window, 19:00–21:00, is its most crowded hour)</li>
-          <li>Budget <strong>20–30 unhurried minutes</strong> in front of it, then take in Dalí and Miró on the same floor</li>
-          <li>Painted in 1937 in response to the bombing of the Basque town of Gernika — over 80 years in Madrid, first at the Prado's annex, since 1992 at the Reina Sofía</li>
-        </ul>
-      </div>
-      <div class="scale-figure">
-        <svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guernica shown to scale with a person of 1.75 metres">
-          <rect x="20" y="20" width="780" height="350" fill="none" stroke="#e0a41e" stroke-width="3" rx="4"/>
-          <text x="410" y="12" fill="#cbb78e" font-size="15" text-anchor="middle" font-family="inherit">7.8 m</text>
-          <text x="12" y="200" fill="#cbb78e" font-size="15" text-anchor="middle" font-family="inherit" transform="rotate(-90 12 200)">3.5 m</text>
-          <g stroke="#f3e7c9" fill="#f3e7c9">
-            <circle cx="700" cy="240" r="17"/>
-            <rect x="692" y="260" width="16" height="75" rx="8"/>
-            <rect x="674" y="278" width="16" height="8" rx="4" opacity="0.85"/>
-            <rect x="710" y="278" width="16" height="8" rx="4" opacity="0.85"/>
-            <rect x="694" y="335" width="7" height="28" rx="3" opacity="0.85"/>
-            <rect x="705" y="335" width="7" height="28" rx="3" opacity="0.85"/>
-          </g>
-          <text x="700" y="385" fill="#cbb78e" font-size="14" text-anchor="middle" font-family="inherit">you, for scale</text>
-        </svg>
-        <p style="color:#cbb78e;font-size:0.85rem;margin-top:0.6rem;">Much bigger in person than almost everyone expects.</p>
-      </div>
-    </div>
+    <figure class="guernica-photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Guernica_-_Pablo_Picasso_-_1937_-_Museo_Nacional_Centro_de_Arte_Reina_Sof%C3%ADa_a_Madrid,_2024.jpg?width=1200'),linear-gradient(160deg,#3a2f24,#1a0f0a)" role="img" aria-label="Pablo Picasso's Guernica at the Reina Sofía"></figure>
+    <p class="caption">Pablo Picasso, <em>Guernica</em>, 1937 — as it hangs in Room 205.05 · photo via Wikimedia Commons (CC0)</p>
+    <ul>
+      <li>It hangs in <strong>Room 205.05, 2nd floor</strong> of the Reina Sofía, in a dedicated space surrounded by Picasso's preliminary studies and Dora Maar's photos of him at work</li>
+      <li>Pre-booked timed ticket for the <strong>10:00 opening on a weekday</strong> — Monday morning is the quietest the room ever gets (the museum's free evening window, 19:00–21:00, is its most crowded hour)</li>
+      <li>Budget <strong>20–30 unhurried minutes</strong> in front of it, then take in Dalí and Miró on the same floor</li>
+      <li>Painted in 1937 in response to the bombing of the Basque town of Gernika — over 80 years in Madrid, first at the Prado's annex, since 1992 at the Reina Sofía</li>
+    </ul>
   </div>
 </section>
 
