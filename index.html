@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>Madrid · A Romantic Long Weekend · 12–16 March 2027</title>
 <style>
   :root {
@@ -229,6 +230,30 @@
   .guernica .caption { color: #cbb78e; font-size: 0.85rem; margin: 0.7rem 0 1.6rem; }
   .guernica ul { margin-left: 1.3rem; }
   .guernica li { margin-bottom: 0.5rem; }
+
+  /* --- veggie map --- */
+  #veggiemap {
+    height: 470px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 14px rgba(43,32,21,0.12);
+    margin: 1.6rem 0 0.6rem;
+  }
+  .map-caption { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.6rem; }
+  .veg-pin {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 0.82rem;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(43,32,21,0.4);
+  }
+  .veg-pin.meat { background: var(--red); color: #fff; }
+  .leaflet-popup-content { font-family: inherit; font-size: 0.88rem; }
+  .leaflet-popup-content a { color: var(--red); font-weight: 700; }
 
   /* --- practicalities --- */
   .checklist { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem 1.8rem; box-shadow: 0 2px 8px rgba(43,32,21,0.05); }
@@ -497,6 +522,8 @@
 <section id="veggie">
   <h2>Veggie Madrid · the shortlist</h2>
   <p class="lede">Marije is vegetarian, so here is the whole picture in one place: the Friday splurge at El Invernadero, the lighter high-end option at Mana, and a proper plant-based bench for the other nights and lunches — plus the classic non-veg fallback. No pizza-and-pasta filler; these do something you can't find on every corner.</p>
+  <div id="veggiemap" role="region" aria-label="Map of the veggie and vegan restaurants"></div>
+  <p class="map-caption">Pins 1–10: veggie &amp; vegan · pin 11 in red: Casa Lucio, the non-veg fallback. Tap a pin for the address, price and a Google Maps link. Map data © OpenStreetMap contributors.</p>
   <div class="checklist">
     <ul>
       <li><strong>El Invernadero</strong> · Chamberí, C. de Ponzano 85 — Rodrigo de la Calle's Michelin-starred temple of vegetables: the 100% plant-based <em>Vegetalia</em> menu €168 pp (€228 with pairings), or <em>Gastrobotánica</em> €178 which adds fish and meat. Dinners Tue–Sat in two turns (18:30 / 21:00); book 4–6 weeks ahead — this is the Friday 21:00 dinner · <strong>€168–178 pp</strong></li>
@@ -561,6 +588,50 @@
   <p>Made for Adam &amp; Marije · Madrid, 12–16 March 2027</p>
   <p>Photos via Wikimedia Commons · Museum prices and hours checked December 2026 — verify before travelling.</p>
 </footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  var map = L.map('veggiemap', { scrollWheelZoom: false, tap: true });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  var places = [
+    { n: 1,  name: 'El Invernadero',      addr: 'C. de Ponzano 85 · €168–178 pp', lat: 40.4441, lng: -3.6990, q: 'El+Invernadero+Calle+de+Ponzano+85+Madrid' },
+    { n: 2,  name: 'Mana',                addr: 'C. de Espalter 6 · €40–60 pp',    lat: 40.4190, lng: -3.6870, q: 'Mana+Calle+de+Espalter+6+Madrid' },
+    { n: 3,  name: 'Pabú',                addr: 'C. Panamá 4 · €180–220 pp',       lat: 40.4508, lng: -3.6898, q: 'Pabú+Calle+Panamá+4+Madrid' },
+    { n: 4,  name: 'La Huerta de Tudela', addr: 'C. del Prado 15 · €35–60 pp',    lat: 40.4145, lng: -3.6957, q: 'La+Huerta+de+Tudela+Calle+del+Prado+15+Madrid' },
+    { n: 5,  name: 'Vega',                addr: 'C. Luna 9 · ~€20–25 pp',          lat: 40.4207, lng: -3.7048, q: 'Vega+Calle+Luna+9+Madrid' },
+    { n: 6,  name: 'Shlen',               addr: 'C. R. Fernández Villaverde 16 · ~€25 pp', lat: 40.4385, lng: -3.6935, q: 'Shlen+Calle+Raimundo+Fernández+Villaverde+16+Madrid' },
+    { n: 7,  name: 'Yerbabuena',          addr: 'C. de Bordadores 3 · ~€20 pp',    lat: 40.4155, lng: -3.7065, q: 'Yerbabuena+Calle+de+Bordadores+3+Madrid' },
+    { n: 8,  name: 'Mad Mad Vegan',       addr: 'C. Pelayo 19 · ~€15–20 pp',       lat: 40.4204, lng: -3.6982, q: 'Mad+Mad+Vegan+Calle+Pelayo+19+Madrid' },
+    { n: 9,  name: 'Frutas Prohibidas',   addr: 'C. del Conde Duque 26 · ~€15–20 pp', lat: 40.4253, lng: -3.7099, q: 'Frutas+Prohibidas+Calle+del+Conde+Duque+26+Madrid' },
+    { n: 10, name: 'La Hummuseria',      addr: 'C. de Hernán Cortés 8 · ~€15–20 pp', lat: 40.4199, lng: -3.6968, q: 'La+Hummuseria+Calle+de+Hernán+Cortés+8+Madrid' },
+    { n: 11, name: 'Casa Lucio (non-veg)', addr: 'C. de Cava Baja 35 · ~€40–50 pp', lat: 40.4128, lng: -3.7101, q: 'Casa+Lucio+Calle+de+Cava+Baja+35+Madrid', meat: true }
+  ];
+
+  var bounds = L.latLngBounds([]);
+  places.forEach(function (p) {
+    var icon = L.divIcon({
+      className: '',
+      html: '<div class="veg-pin' + (p.meat ? ' meat' : '') + '">' + p.n + '</div>',
+      iconSize: [26, 26],
+      iconAnchor: [13, 13]
+    });
+    L.marker([p.lat, p.lng], { icon: icon })
+      .addTo(map)
+      .bindPopup(
+        '<strong>' + p.n + '. ' + p.name + '</strong><br>' + p.addr +
+        '<br><a href="https://www.google.com/maps/search/?api=1&query=' + p.q + '" target="_blank" rel="noopener">Open in Google Maps →</a>'
+      );
+    bounds.extend([p.lat, p.lng]);
+  });
+
+  map.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+})();
+</script>
 
 </body>
 </html>
